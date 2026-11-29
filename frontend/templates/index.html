@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINOVA | Smart Finance</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="{{ url_for('static', filename='finova-logo.png') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">
+        <img
+            src="{{ url_for('static', filename='finova-logo.png') }}"
+            alt="Finova Logo"
+            class="brand-logo">
+        <span class="brand-name">FINOVA</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+    </div>
+
+    <span class="nav-status">
+        <span class="status-dot"></span>
+        Smart Finance
+    </span>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <span class="eyebrow">✦ YOUR SMARTER MONEY COMPANION</span>
+
+        <h1>
+            Your money.<br>
+            <span>Your moves.</span>
+        </h1>
+
+        <p>
+            Banking decisions shouldn't be complicated.
+            Compare savings options, explore interest rates
+            and understand your money with Finova.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#explore" class="primary-btn">
+                Explore savings <span>↗</span>
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Discover Finova
+            </a>
+        </div>
+
+        <div class="hero-note">
+            <span>✦</span>
+            Simple finance. Smarter choices.
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+
+            <div class="visual-top">
+                <span>YOUR FINANCIAL SPACE</span>
+                <span class="visual-symbol">✳</span>
+            </div>
+
+            <div class="visual-icon">₹</div>
+
+            <h2>Save smart.<br>Think ahead.</h2>
+
+            <p>
+                Understand your options before
+                making financial decisions.
+            </p>
+
+            <div class="visual-bottom">
+                <span>FD</span>
+                <span>RD</span>
+                <span>COMPARE</span>
+            </div>
+        </div>
+
+        <div class="floating-tag">
+            ✦ Powered by intelligent search
+        </div>
+    </div>
+</section>
+
+<section class="features" id="about">
+
+    <div class="feature-card">
+        <div class="feature-icon">⌕</div>
+        <h3>Compare options</h3>
+        <p>Explore available FD and RD options in one place.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">₹</div>
+        <h3>Estimate returns</h3>
+        <p>Understand your potential maturity amount and interest.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">✧</div>
+        <h3>Understand finance</h3>
+        <p>Make sense of banking terms through simple explanations.</p>
+    </div>
+
+</section>
+
+<section class="explore-section" id="explore">
+
+    <div class="section-heading">
+        <span class="eyebrow">✦ LET'S GET STARTED</span>
+        <h2>Find your savings match.</h2>
+        <p>Tell us what you're looking for. We'll compare the available options.</p>
+    </div>
+
+    <div class="calculator-layout">
+
+        <div class="calculator-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="small-label">SAVINGS EXPLORER</span>
+                    <h3>Build your plan</h3>
+                </div>
+                <span class="calculator-icon">✳</span>
+            </div>
+
+            <label>Choose your deposit type</label>
+
+            <div class="deposit-options">
+                <button type="button"
+                        class="deposit-option active"
+                        data-type="FD">
+                    <span class="option-symbol">₹</span>
+                    <span>
+                        <strong>Fixed Deposit</strong>
+                        <small>Invest a lump sum</small>
+                    </span>
+                </button>
+
+                <button type="button"
+                        class="deposit-option"
+                        data-type="RD">
+                    <span class="option-symbol">↗</span>
+                    <span>
+                        <strong>Recurring Deposit</strong>
+                        <small>Save every month</small>
+                    </span>
+                </button>
+            </div>
+
+            <form id="recommendationForm">
+
+                <label for="amount" id="amountLabel">
+                    Investment amount (₹)
+                </label>
+
+                <div class="input-wrapper">
+                    <span>₹</span>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="10000"
+                        min="1"
+                        step="0.01"
+                        required>
+                </div>
+
+                <label for="tenure">Deposit duration</label>
+
+                <div class="select-wrapper">
+                    <select id="tenure" required>
+                        <option value="12">12 months</option>
+                        <option value="24">24 months</option>
+                        <option value="36">36 months</option>
+                        <option value="60">60 months</option>
+                    </select>
+                    <span>⌄</span>
+                </div>
+
+                <button type="submit" class="search-btn" id="searchButton">
+                    Find my options <span>↗</span>
+                </button>
+
+                <p class="form-note">
+                    ✦ Your information is used to calculate this comparison.
+                </p>
+
+            </form>
+        </div>
+
+        <div class="result-panel">
+
+            <div class="result-heading">
+                <div>
+                    <span class="small-label">YOUR RESULTS</span>
+                    <h3>Explore your options</h3>
+                </div>
+                <span class="result-icon">✧</span>
+            </div>
+
+            <div id="results">
+                <div class="empty-state">
+                    <div class="empty-icon">₹</div>
+                    <h3>Your results will appear here.</h3>
+                    <p>
+                        Choose FD or RD, enter your amount
+                        and explore available savings options.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="bottom-banner">
+    <div>
+        <span class="eyebrow">✦ FINANCIAL KNOWLEDGE FOR EVERYONE</span>
+        <h2>Less confusion.<br>More confidence.</h2>
+    </div>
+
+    <div class="banner-symbol">F.</div>
+</section>
+
+</main>
+
+<footer>
+    <a href="/" class="brand footer-brand">
+        <img
+            src="{{ url_for('static', filename='finova-logo.png') }}"
+            alt="Finova Logo"
+            class="brand-logo">
+        <span class="brand-name">FINOVA</span>
+    </a>
+
+    <p>Your money. Your moves.</p>
+    <p>Making financial knowledge easier to understand.</p>
+
+    <span>© 2026 Finova · Educational prototype</span>
+</footer>
+
+
+<!-- FINOVA CHAT ASSISTANT -->
+
+<div class="finova-chat-container">
+
+    <button id="chat-toggle" class="chat-toggle"
+            aria-label="Open Finova assistant">
+        <span>✦</span>
+    </button>
+
+    <div id="chat-window" class="chat-window">
+
+        <div class="chat-header">
+
+            <div class="chat-header-info">
+                <div class="chat-avatar">✦</div>
+
+                <div>
+                    <h3>Finova Assistant</h3>
+                    <p><span class="online-dot"></span> Here to help you</p>
+                </div>
+            </div>
+
+            <button id="chat-close" class="chat-close"
+                    aria-label="Close chat">
+                &times;
+            </button>
+
+        </div>
+
+<div class="chat-language">
+    <label for="chat-language-select">Language</label>
+    <select id="chat-language-select">
+        <option value="auto">Auto Detect</option>
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="kn">ಕನ್ನಡ</option>
+    </select>
+</div>
+
+
+        <div id="chat-messages" class="chat-messages">
+
+            <div class="bot-message">
+                Hey! Welcome to Finova. 👋
+                <br><br>
+                I'm your finance learning assistant.
+                Ask me about FDs, RDs, savings or compound interest!
+            </div>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask me something..."
+                autocomplete="off">
+
+            <button id="chat-send" aria-label="Send message">
+                ➤
+            </button>
+
+        </div>
+
+        <p class="chat-disclaimer">
+            Educational information only. Verify financial details independently.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- LOAD JAVASCRIPT ONLY ONCE, AFTER ALL HTML -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

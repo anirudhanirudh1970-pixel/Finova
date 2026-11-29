@@ -1,0 +1,1016 @@
+
+:root {
+    --forest: #123D32;
+    --deep: #0C2923;
+    --green: #217653;
+    --mint: #DDF2E5;
+    --cream: #F6F7F1;
+    --white: #FFFFFF;
+    --gold: #E6BD76;
+    --text: #19372E;
+    --muted: #75877E;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.navbar {
+    height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    background: var(--white);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    background: var(--forest);
+    color: white;
+    height: 37px;
+    width: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+}
+
+.brand-highlight {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    color: #66766D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-status {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--mint);
+    color: var(--forest);
+    padding: 10px 16px;
+    border-radius: 30px;
+}
+
+.status-dot {
+    display: inline-block;
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #299C64;
+    margin-right: 6px;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, #28614C 0%, transparent 34%),
+        linear-gradient(120deg, #0C2923, #174B3A);
+    color: white;
+    padding: 95px 10%;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.eyebrow {
+    color: #8FD0A8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 6vw, 75px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin: 23px 0;
+}
+
+.hero h1 span {
+    color: #9BD8AE;
+}
+
+.hero-content > p {
+    max-width: 500px;
+    color: #C1D7CB;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 15px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.primary-btn {
+    background: #DDF2E5;
+    color: var(--forest);
+}
+
+.primary-btn span {
+    margin-left: 12px;
+}
+
+.secondary-btn {
+    border: 1px solid #557466;
+    color: white;
+}
+
+.hero-note {
+    margin-top: 32px;
+    color: #A8C7B6;
+    font-size: 12px;
+}
+
+.hero-note span {
+    color: var(--gold);
+}
+
+.hero-visual {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+}
+
+.visual-card {
+    background: linear-gradient(145deg, #E5F1E7, #C7E1CF);
+    color: var(--forest);
+    border-radius: 25px;
+    padding: 32px;
+    min-height: 330px;
+    box-shadow: 0 25px 60px #061A1645;
+    transform: rotate(2deg);
+}
+
+.visual-top, .visual-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.visual-symbol {
+    font-size: 25px;
+}
+
+.visual-icon {
+    margin-top: 40px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+}
+
+.visual-card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.visual-card p {
+    color: #527466;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 230px;
+}
+
+.visual-bottom {
+    border-top: 1px solid #A9CBB4;
+    margin-top: 30px;
+    padding-top: 15px;
+}
+
+.floating-tag {
+    position: absolute;
+    bottom: -22px;
+    left: -25px;
+    background: white;
+    color: var(--forest);
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px #0002;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 65px 10%;
+}
+
+.feature-card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    border: 1px solid #E8EDE6;
+}
+
+.feature-icon {
+    background: var(--mint);
+    color: var(--green);
+    height: 45px;
+    width: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-family: 'Manrope', sans-serif;
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.explore-section {
+    padding: 80px 10%;
+    background: #EEF2EB;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 38px;
+    margin: 15px 0 10px;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.calculator-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+    align-items: start;
+}
+
+.calculator-card, .result-panel {
+    background: white;
+    border: 1px solid #E4EAE1;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 35px #19372E08;
+}
+
+.card-heading, .result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.small-label {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.card-heading h3, .result-heading h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    margin-top: 7px;
+}
+
+.calculator-icon, .result-icon {
+    height: 43px;
+    width: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 24px;
+}
+
+.calculator-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 22px 0 11px;
+}
+
+.deposit-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.deposit-option {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+    border: 1px solid #E0E8E0;
+    border-radius: 12px;
+    padding: 13px 10px;
+    background: white;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.deposit-option.active {
+    border: 2px solid var(--green);
+    background: #F0F8F1;
+}
+
+.option-symbol {
+    height: 35px;
+    min-width: 35px;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    border-radius: 10px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.deposit-option strong, .deposit-option small {
+    display: block;
+}
+
+.deposit-option strong {
+    font-size: 11px;
+}
+
+.deposit-option small {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.input-wrapper, .select-wrapper {
+    display: flex;
+    align-items: center;
+    background: #F7F9F5;
+    border: 1px solid #DDE5DB;
+    border-radius: 10px;
+    padding: 0 15px;
+    height: 51px;
+}
+
+.input-wrapper span {
+    color: var(--green);
+    font-weight: 800;
+    margin-right: 10px;
+}
+
+.input-wrapper input, .select-wrapper select {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.select-wrapper select {
+    appearance: none;
+}
+
+.select-wrapper span {
+    pointer-events: none;
+}
+
+.search-btn {
+    margin-top: 28px;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    background: var(--forest);
+    color: white;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-btn:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+}
+
+.search-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.search-btn span {
+    margin-left: 10px;
+}
+
+.form-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: var(--green);
+    border-radius: 20px;
+    font-size: 28px;
+    font-weight: 800;
+    margin: auto auto 20px;
+}
+
+.empty-state h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 290px;
+    margin: auto;
+}
+
+.result-card {
+    padding: 20px;
+    border: 1px solid #E2EAE1;
+    border-radius: 14px;
+    margin-bottom: 13px;
+    background: #FCFDFB;
+}
+
+.result-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.result-card h4 {
+    font-size: 15px;
+    font-family: 'Manrope', sans-serif;
+}
+
+.rate-tag {
+    background: var(--mint);
+    color: var(--forest);
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.result-stat {
+    background: #F1F5EF;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.result-stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.result-stat strong {
+    font-size: 15px;
+}
+
+.verification {
+    margin-top: 13px;
+    color: #8B672D;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.result-disclaimer {
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.bottom-banner {
+    margin: 75px 10%;
+    padding: 45px;
+    border-radius: 22px;
+    background: var(--forest);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bottom-banner h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    margin-top: 15px;
+}
+
+.banner-symbol {
+    font-size: 100px;
+    color: #9BD8AE;
+    font-weight: 800;
+}
+
+footer {
+    background: #0C2923;
+    color: #D5E5DB;
+    padding: 35px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-brand {
+    color: white;
+    font-size: 19px;
+}
+
+footer p, footer > span {
+    font-size: 11px;
+    color: #A9C4B4;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 70px 8%;
+    }
+
+    .hero-visual {
+        margin-top: 20px;
+    }
+
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        padding: 45px 8%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 5%;
+        height: 70px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-section {
+        padding: 60px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .calculator-card, .result-panel {
+        padding: 21px;
+    }
+
+    .deposit-options {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-banner {
+        margin: 45px 5%;
+        padding: 30px;
+    }
+
+    .bottom-banner h2 {
+        font-size: 27px;
+    }
+
+    .banner-symbol {
+        font-size: 55px;
+    }
+
+    footer {
+        padding: 30px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* FINOVA BRAND IDENTITY */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #111111;
+    color: #A4FF00;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.brand-name {
+    color: #111111;
+    letter-spacing: 1px;
+}
+
+.footer-brand .brand-name {
+    color: #FFFFFF;
+}
+
+/* FINOVA COLOUR PALETTE */
+
+:root {
+    --forest: #111111;
+    --deep: #090909;
+    --green: #A4FF00;
+    --mint: #E8FFC5;
+    --cream: #F5F7F0;
+    --text: #191D17;
+}
+
+/* Buttons */
+
+.primary-btn,
+.search-btn {
+    background: #111111;
+    color: #A4FF00;
+}
+
+.primary-btn:hover,
+.search-btn:hover {
+    background: #26351A;
+}
+
+/* Accent colours */
+
+.eyebrow {
+    color: #75B900;
+}
+
+.feature-icon,
+.calculator-icon,
+.result-icon,
+.empty-icon {
+    background: #E8FFC5;
+    color: #477800;
+}
+
+.deposit-option.active {
+    border-color: #75B900;
+    background: #F4FFE8;
+}
+
+.nav-status {
+    background: #E8FFC5;
+    color: #26351A;
+}
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #111111;
+    border-radius: 12px;
+    padding: 3px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #111111;
+}
+
+.footer-brand .brand-name {
+    color: #A4FF00;
+}
+
+/* FINOVA CHAT ASSISTANT */
+
+.finova-chat-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    font-family: inherit;
+}
+
+.chat-toggle {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: #A4FF00;
+    color: #090909;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(164, 255, 0, 0.35);
+    transition: 0.3s ease;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.08);
+}
+
+.chat-window {
+    display: none;
+    position: absolute;
+    bottom: 78px;
+    right: 0;
+    width: 350px;
+    height: 470px;
+    background: #111111;
+    border: 1px solid #333;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    flex-direction: column;
+}
+
+.chat-window.active {
+    display: flex;
+}
+
+.chat-header {
+    background: #090909;
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
+
+.chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    background: #A4FF00;
+    color: #090909;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.chat-header h3 {
+    color: white;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.chat-header p {
+    color: #aaa;
+    font-size: 11px;
+    margin: 0;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #A4FF00;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.chat-close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bot-message,
+.user-message {
+    max-width: 85%;
+    padding: 12px 14px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: #252525;
+    color: #f5f5f5;
+    border-bottom-left-radius: 3px;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #A4FF00;
+    color: #090909;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #292929;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #1d1d1d;
+    color: white;
+    outline: none;
+}
+
+.chat-input-area input:focus {
+    border-color: #A4FF00;
+}
+
+.chat-input-area button {
+    width: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #A4FF00;
+    color: #090909;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.chat-disclaimer {
+    color: #888;
+    font-size: 9px;
+    text-align: center;
+    padding: 0 8px 10px;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .finova-chat-container {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .chat-window {
+        width: calc(100vw - 30px);
+        height: min(470px, 75vh);
+        right: -5px;
+    }
+}
+
+/* FINOVA LANGUAGE SELECTOR */
+
+.chat-language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: #151515;
+    border-bottom: 1px solid #292929;
+}
+
+.chat-language label {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.chat-language select {
+    background: #222;
+    color: #A4FF00;
+    border: 1px solid #444;
+    border-radius: 7px;
+    padding: 7px 10px;
+    outline: none;
+    cursor: pointer;
+}
