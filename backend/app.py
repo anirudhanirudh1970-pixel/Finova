@@ -52,12 +52,22 @@ def status():
 def banks():
     return jsonify(get_all_banks())
 
+@app.route("/api/db-check")
+def db_check():
+    from database import get_connection, using_postgres
 
-# Get all deposits
-@app.route("/api/deposits")
-def deposits():
-    return jsonify(get_all_deposits())
+    conn = get_connection()
+    cursor = conn.cursor()
 
+    cursor.execute("SELECT COUNT(*) AS total FROM banks")
+    total = cursor.fetchone()["total"]
+
+    conn.close()
+
+    return jsonify({
+        "database_type": "PostgreSQL" if using_postgres() else "SQLite",
+        "total_banks": total
+    })
 
 # FD and RD recommendation
 @app.route("/api/recommend", methods=["POST"])

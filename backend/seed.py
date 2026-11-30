@@ -1,83 +1,45 @@
 
-from database import get_connection, initialize_database
+from database import get_connection
 
-initialize_database()
+def seed_sbi():
+    conn = get_connection()
+    cursor = conn.cursor()
 
-conn = get_connection()
-cursor = conn.cursor()
-
-# DEMONSTRATION RECORDS ONLY.
-# These are fictional banks and rates.
-
-sample_banks = [
-    (
-        "Demo Bank A",
-        "Bengaluru",
-        "Demo Branch A",
-        "0000000000",
-        None,
-        None,
-        "unverified"
-    ),
-    (
-        "Demo Bank B",
-        "Bengaluru",
-        "Demo Branch B",
-        "0000000000",
-        None,
-        None,
-        "unverified"
-    )
-]
-
-for bank in sample_banks:
-
-    cursor.execute("""
-        INSERT INTO banks (
-            bank_name,
-            city,
-            branch_address,
-            contact_number,
-            latitude,
-            longitude,
-            dicgc_status
+    # Add SBI only if it does not already exist
+    if cursor.__class__.__module__.startswith("psycopg2"):
+        cursor.execute(
+            "SELECT id FROM banks WHERE bank_name = %s",
+            ("State Bank of India",)
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-    """, bank)
-
-
-sample_deposits = [
-    (1, "FD", 7.0, 12, 1000, "general",
-     "Check official terms", None, None),
-
-    (1, "RD", 6.8, 12, 500, "general",
-     "Check official terms", None, None),
-
-    (2, "FD", 7.5, 12, 1000, "general",
-     "Check official terms", None, None),
-
-    (2, "RD", 7.2, 12, 500, "general",
-     "Check official terms", None, None)
-]
-
-for deposit in sample_deposits:
-
-    cursor.execute("""
-        INSERT INTO deposits (
-            bank_id,
-            deposit_type,
-            interest_rate,
-            tenure_months,
-            minimum_amount,
-            customer_category,
-            premature_withdrawal,
-            source_url,
-            verified_date
+    else:
+        cursor.execute(
+            "SELECT id FROM banks WHERE bank_name = ?",
+            ("State Bank of India",)
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, deposit)
 
-conn.commit()
-conn.close()
+    result = cursor.fetchone()
 
-print("ArthaAI database initialized successfully!")
+    if result:
+        bank_id = result["id"]
+    else:
+        if cursor.__class__.__module__.startswith("psycopg2"):
+            cursor.execute(
+                "INSERT INTO banks (bank_name, dicgc_status) "
+                "VALUES (%s, %s) RETURNING id",
+                ("State Bank of India", "unverified")
+            )
+            bank_id = cursor.fetchone()["id"]
+        else:
+            cursor.execute(
+                "INSERT INTO banks (bank_name, dicgc_status) "
+                "VALUES (?, ?)",
+                ("State Bank of India", "unverified")
+            )
+            bank_id = cursor.lastrowid
+
+    conn.commit()
+    conn.close()
+    print("SBI bank record added successfully!")
+
+if __name__ == "__main__":
+    seed_sbi()
