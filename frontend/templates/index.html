@@ -29,6 +29,7 @@
     <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#explore">Explore</a>
+        <a href="#gold-rates">Gold Rates</a>
         <a href="#about">About</a>
     </div>
 
@@ -39,6 +40,8 @@
 </nav>
 
 <main>
+
+<!-- HERO SECTION -->
 
 <section class="hero" id="home">
     <div class="hero-content">
@@ -102,6 +105,8 @@
     </div>
 </section>
 
+<!-- FEATURES -->
+
 <section class="features" id="about">
 
     <div class="feature-card">
@@ -123,6 +128,8 @@
     </div>
 
 </section>
+
+<!-- SAVINGS EXPLORER -->
 
 <section class="explore-section" id="explore">
 
@@ -233,6 +240,48 @@
     </div>
 </section>
 
+<!-- GOLD RATE TRACKER -->
+
+<section class="gold-section" id="gold-rates">
+
+    <div class="gold-heading">
+        <span class="eyebrow">✦ MARKET WATCH</span>
+        <h2>Gold Rate Tracker</h2>
+        <p>Explore daily gold benchmark prices in India.</p>
+    </div>
+
+    <div class="gold-cards">
+
+        <div class="gold-card">
+            <span class="gold-karat">24K GOLD</span>
+            <h3 id="gold24">Loading...</h3>
+            <p id="change24">Fetching latest rate...</p>
+            <span class="gold-unit">Price per gram</span>
+        </div>
+
+        <div class="gold-card">
+            <span class="gold-karat">22K GOLD</span>
+            <h3 id="gold22">Loading...</h3>
+            <p id="change22">Fetching latest rate...</p>
+            <span class="gold-unit">Price per gram</span>
+        </div>
+
+    </div>
+
+    <div class="gold-update">
+        <span>Last updated: </span>
+        <strong id="goldDate">Loading...</strong>
+
+        <p>
+            Source: IBJA benchmark rates.
+            GST and jewellery making charges are excluded.
+        </p>
+    </div>
+
+</section>
+
+<!-- BOTTOM BANNER -->
+
 <section class="bottom-banner">
     <div>
         <span class="eyebrow">✦ FINANCIAL KNOWLEDGE FOR EVERYONE</span>
@@ -243,6 +292,8 @@
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
     <a href="/" class="brand footer-brand">
@@ -258,7 +309,6 @@
 
     <span>© 2026 Finova · Educational prototype</span>
 </footer>
-
 
 <!-- FINOVA CHAT ASSISTANT -->
 
@@ -289,16 +339,15 @@
 
         </div>
 
-<div class="chat-language">
-    <label for="chat-language-select">Language</label>
-    <select id="chat-language-select">
-        <option value="auto">Auto Detect</option>
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-        <option value="kn">ಕನ್ನಡ</option>
-    </select>
-</div>
-
+        <div class="chat-language">
+            <label for="chat-language-select">Language</label>
+            <select id="chat-language-select">
+                <option value="auto">Auto Detect</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="kn">ಕನ್ನಡ</option>
+            </select>
+        </div>
 
         <div id="chat-messages" class="chat-messages">
 
@@ -333,8 +382,7 @@
 
 </div>
 
-
-<!-- LOAD JAVASCRIPT ONLY ONCE, AFTER ALL HTML -->
+<!-- LOAD JAVASCRIPT -->
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 

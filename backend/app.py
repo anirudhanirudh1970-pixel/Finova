@@ -1,5 +1,6 @@
 
 import os
+import requests
 
 from flask import Flask, jsonify, render_template, request
 
@@ -31,13 +32,13 @@ app = Flask(
 initialize_database()
 
 
-# Home page
+# HOME PAGE
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# API status
+# API STATUS
 @app.route("/api/status")
 def status():
     return jsonify({
@@ -47,14 +48,19 @@ def status():
     })
 
 
-# Get all banks
+# GET ALL BANKS
 @app.route("/api/banks")
 def banks():
     return jsonify(get_all_banks())
+
+
+# GET ALL DEPOSITS
 @app.route("/api/deposits")
 def deposits():
     return jsonify(get_all_deposits())
 
+
+# DATABASE CHECK
 @app.route("/api/db-check")
 def db_check():
     from database import get_connection, using_postgres
@@ -72,7 +78,8 @@ def db_check():
         "total_banks": total
     })
 
-# FD and RD recommendation
+
+# FD AND RD RECOMMENDATION
 @app.route("/api/recommend", methods=["POST"])
 def recommend():
     try:
@@ -138,10 +145,7 @@ def recommend():
         return jsonify({"error": "Internal server error"}), 500
 
 
-
-
 # FINOVA MULTILINGUAL ASSISTANT
-
 @app.route("/api/chat", methods=["POST"])
 def chat():
 
@@ -153,7 +157,7 @@ def chat():
     if not message:
         return jsonify({"reply": "Please type a question."}), 400
 
-    # Basic automatic language detection
+    # Automatic language detection
     if language == "auto":
         if any('\u0C80' <= char <= '\u0CFF' for char in message):
             language = "kn"
@@ -280,9 +284,43 @@ def chat():
     })
 
 
+# GOLD RATE API
+@app.route("/api/gold-rates")
+def gold_rates():
+    try:
+        response = requests.get(
+            "https://api.dharun.dev/v1/bullion",
+            timeout=10
+        )
+
+        response.raise_for_status()
+        body = response.json()
+
+        return jsonify({
+            "success": True,
+            "data": body.get("data"),
+            "source": "IBJA",
+            "source_url": "https://ibjarates.com/"
+        })
+
+    except requests.RequestException:
+        app.logger.exception("Gold rate API unavailable")
+
+        return jsonify({
+            "success": False,
+            "error": "Gold rates are temporarily unavailable."
+        }), 503
+
+    except ValueError:
+        app.logger.exception("Invalid gold rate API response")
+
+        return jsonify({
+            "success": False,
+            "error": "Gold rate service returned invalid data."
+        }), 502
 
 
-# Start Flask server
+# START FLASK SERVER
 if __name__ == "__main__":
 
     print("Template folder:", TEMPLATE_DIR)
