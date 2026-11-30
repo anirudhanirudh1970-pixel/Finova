@@ -500,6 +500,11 @@ async function loadGoldHistory() {
 
     if (!canvas) return;
 
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js did not load. Check the Chart.js CDN script in index.html.");
+        return;
+    }
+
     try {
         const response = await fetch("/api/gold-history");
 
@@ -517,13 +522,13 @@ async function loadGoldHistory() {
         ) {
             throw new Error("Invalid historical gold data");
         }
-const existingChart = Chart.getChart(canvas);
+// Remove any existing Chart.js instance attached to this canvas.
+// Chart.getChart() returns a real Chart instance or undefined.
+const previousChart = Chart.getChart(canvas);
 
-if (existingChart) {
-    existingChart.destroy();
+if (previousChart instanceof Chart) {
+    previousChart.destroy();
 }
-
-window.goldHistoryChart = null;
 
         const labels = result.dates.map(date => {
             const parts = date.split("-");
