@@ -1014,3 +1014,25 @@ footer p, footer > span {
     outline: none;
     cursor: pointer;
 }
+/* DICGC Verification Badges */
+
+.verification {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.verification.verified {
+    color: #39e58c;
+    background: rgba(57, 229, 140, 0.12);
+    border: 1px solid rgba(57, 229, 140, 0.3);
+}
+
+.verification.unverified {
+    color: #ffbd59;
+    background: rgba(255, 189, 89, 0.12);
+    border: 1px solid rgba(255, 189, 89, 0.3);
+}

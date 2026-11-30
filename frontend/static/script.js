@@ -162,10 +162,15 @@ function displayResults(results) {
 
                 </div>
 
-                <div class="verification">
-                    Verification status: ${escapeHTML(item.verification || "Unverified")}
-                </div>
-
+               <div class="verification ${
+    item.verification === "verified" ? "verified" : "unverified"
+}">
+    ${
+        item.verification === "verified"
+        ? "✓ DICGC Verified"
+        : "⚠ Verification Pending"
+    }
+</div>
                 <p class="result-disclaimer">
                     This is a demonstration estimate, not a guaranteed return.
                     Verify current rates, eligibility and deposit terms with the bank.
