@@ -517,17 +517,20 @@ async function loadGoldHistory() {
         ) {
             throw new Error("Invalid historical gold data");
         }
+const existingChart = Chart.getChart(canvas);
 
-        if (window.goldHistoryChart) {
-            window.goldHistoryChart.destroy();
-        }
+if (existingChart) {
+    existingChart.destroy();
+}
+
+window.goldHistoryChart = null;
 
         const labels = result.dates.map(date => {
             const parts = date.split("-");
             return `${parts[2]}/${parts[1]}`;
         });
 
-        window.goldHistoryChart = new Chart(canvas, {
+       window.goldHistoryChart = new Chart(canvas, {
             type: "line",
 
             data: {
