@@ -1036,3 +1036,87 @@ footer p, footer > span {
     background: rgba(255, 189, 89, 0.12);
     border: 1px solid rgba(255, 189, 89, 0.3);
 }
+
+/* FINOVA BANK DISTRIBUTION CHART */
+
+.bank-distribution {
+    background: #111713;
+    border: 1px solid rgba(57, 229, 140, 0.2);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.bank-distribution h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.bank-distribution > p {
+    color: #a3b3a8;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.bank-chart-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.bank-pie {
+    width: 190px;
+    height: 190px;
+    min-width: 190px;
+    border-radius: 50%;
+    border: 5px solid #1b2920;
+    box-shadow: 0 0 25px rgba(57, 229, 140, 0.12);
+}
+
+.bank-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 180px;
+}
+
+.bank-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e5eee8;
+    font-size: 13px;
+}
+
+.bank-legend-item strong {
+    margin-left: auto;
+    color: #39e58c;
+    white-space: nowrap;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .bank-chart-layout {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .bank-pie {
+        width: 165px;
+        height: 165px;
+        min-width: 165px;
+    }
+
+    .bank-legend {
+        width: 100%;
+    }
+}

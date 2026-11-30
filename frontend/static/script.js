@@ -1,8 +1,9 @@
+
 // FINOVA WEBSITE BRANDING
 
 document.title = "FINOVA | Smart Finance";
-
 console.log("Welcome to FINOVA!");
+
 let selectedType = "FD";
 
 const depositButtons = document.querySelectorAll(".deposit-option");
@@ -12,6 +13,8 @@ const resultsContainer = document.getElementById("results");
 const form = document.getElementById("recommendationForm");
 const searchButton = document.getElementById("searchButton");
 
+// FD / RD selection
+
 depositButtons.forEach(button => {
     button.addEventListener("click", () => {
 
@@ -20,7 +23,6 @@ depositButtons.forEach(button => {
         });
 
         button.classList.add("active");
-
         selectedType = button.dataset.type;
 
         if (selectedType === "FD") {
@@ -41,6 +43,7 @@ depositButtons.forEach(button => {
     });
 });
 
+// Recommendation form
 
 form.addEventListener("submit", async (event) => {
 
@@ -49,7 +52,12 @@ form.addEventListener("submit", async (event) => {
     const amount = Number(amountInput.value);
     const tenure = Number(document.getElementById("tenure").value);
 
-    if (!Number.isFinite(amount) || amount <= 0 || !Number.isInteger(tenure) || tenure <= 0) {
+    if (
+        !Number.isFinite(amount) ||
+        amount <= 0 ||
+        !Number.isInteger(tenure) ||
+        tenure <= 0
+    ) {
         alert("Please enter a valid amount and duration.");
         return;
     }
@@ -61,7 +69,7 @@ form.addEventListener("submit", async (event) => {
         <div class="empty-state">
             <div class="empty-icon">✦</div>
             <h3>Exploring your options...</h3>
-            <p>ArthaAI is comparing the available deposit records.</p>
+            <p>Finova is comparing the available deposit records.</p>
         </div>
     `;
 
@@ -82,7 +90,9 @@ form.addEventListener("submit", async (event) => {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Unable to fetch recommendations.");
+            throw new Error(
+                data.error || "Unable to fetch recommendations."
+            );
         }
 
         displayResults(data.results || []);
@@ -97,7 +107,7 @@ form.addEventListener("submit", async (event) => {
             </div>
         `;
 
-        console.error("ArthaAI error:", error);
+        console.error("FINOVA error:", error);
 
     } finally {
 
@@ -106,6 +116,7 @@ form.addEventListener("submit", async (event) => {
     }
 });
 
+// Display recommendations and bank-wise pie chart
 
 function displayResults(results) {
 
@@ -120,7 +131,85 @@ function displayResults(results) {
         return;
     }
 
-    resultsContainer.innerHTML = results.map((item, index) => {
+    // Count matching options from each bank
+
+    const bankCounts = {};
+
+    results.forEach(item => {
+        const bank = item.bank_name || "Unknown Bank";
+        bankCounts[bank] = (bankCounts[bank] || 0) + 1;
+    });
+
+    const bankEntries = Object.entries(bankCounts);
+
+    const colors = [
+        "#39e58c",
+        "#a3e635",
+        "#22c55e",
+        "#14b8a6",
+        "#84cc16",
+        "#65a30d"
+    ];
+
+    // Calculate pie chart sections
+
+    let angle = 0;
+
+    const segments = bankEntries.map(([bank, count], index) => {
+
+        const start = angle;
+        angle += (count / results.length) * 360;
+
+        return `${colors[index % colors.length]} ${start}deg ${angle}deg`;
+    });
+
+    // Create chart legend
+
+    const legend = bankEntries.map(([bank, count], index) => `
+        <div class="bank-legend-item">
+            <span
+                class="legend-dot"
+                style="background:${colors[index % colors.length]}"
+            ></span>
+
+            <span>${escapeHTML(bank)}</span>
+
+            <strong>${count} options</strong>
+        </div>
+    `).join("");
+
+    // Pie chart HTML
+
+    const chartHTML = `
+        <section class="bank-distribution">
+
+            <h3>Bank-wise Distribution</h3>
+
+            <p>
+                Distribution of ${results.length} matching options
+            </p>
+
+            <div class="bank-chart-layout">
+
+                <div
+                    class="bank-pie"
+                    role="img"
+                    aria-label="Bank distribution pie chart"
+                    style="background:conic-gradient(${segments.join(",")})"
+                ></div>
+
+                <div class="bank-legend">
+                    ${legend}
+                </div>
+
+            </div>
+
+        </section>
+    `;
+
+    // Recommendation cards
+
+    const cards = results.map(item => {
 
         const maturity = Number(item.maturity_amount);
         const interest = Number(item.interest_earned);
@@ -130,19 +219,24 @@ function displayResults(results) {
             <article class="result-card">
 
                 <div class="result-card-top">
+
                     <h4>${escapeHTML(item.bank_name)}</h4>
+
                     <span class="rate-tag">
                         ${Number.isFinite(rate) ? rate.toFixed(2) : "—"}%
                     </span>
+
                 </div>
 
                 <div class="result-stats">
 
                     <div class="result-stat">
                         <span>Amount invested</span>
-                        <strong>${formatMoney(
-                            item.principal ?? item.invested_amount
-                        )}</strong>
+                        <strong>
+                            ${formatMoney(
+                                item.principal ?? item.invested_amount
+                            )}
+                        </strong>
                     </div>
 
                     <div class="result-stat">
@@ -157,20 +251,28 @@ function displayResults(results) {
 
                     <div class="result-stat">
                         <span>Deposit duration</span>
-                        <strong>${Number(item.tenure_months || document.getElementById("tenure").value)} months</strong>
+                        <strong>
+                            ${Number(
+                                item.tenure_months ||
+                                document.getElementById("tenure").value
+                            )} months
+                        </strong>
                     </div>
 
                 </div>
 
-               <div class="verification ${
-    item.verification === "verified" ? "verified" : "unverified"
-}">
-    ${
-        item.verification === "verified"
-        ? "✓ DICGC Verified"
-        : "⚠ Verification Pending"
-    }
-</div>
+                <div class="verification ${
+                    item.verification === "verified"
+                        ? "verified"
+                        : "unverified"
+                }">
+                    ${
+                        item.verification === "verified"
+                            ? "✓ DICGC Verified"
+                            : "⚠ Verification Pending"
+                    }
+                </div>
+
                 <p class="result-disclaimer">
                     This is a demonstration estimate, not a guaranteed return.
                     Verify current rates, eligibility and deposit terms with the bank.
@@ -178,10 +280,12 @@ function displayResults(results) {
 
             </article>
         `;
-
     }).join("");
+
+    resultsContainer.innerHTML = chartHTML + cards;
 }
 
+// Currency formatter
 
 function formatMoney(value) {
 
@@ -198,8 +302,10 @@ function formatMoney(value) {
     }).format(number);
 }
 
+// HTML safety helper
 
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -217,6 +323,7 @@ const chatClose = document.getElementById("chat-close");
 const chatInput = document.getElementById("chat-input");
 const chatSend = document.getElementById("chat-send");
 const chatMessages = document.getElementById("chat-messages");
+const chatLanguage = document.getElementById("chat-language-select");
 
 if (
     chatToggle &&
@@ -226,7 +333,9 @@ if (
     chatSend &&
     chatMessages
 ) {
+
     chatToggle.addEventListener("click", () => {
+
         chatWindow.classList.toggle("active");
 
         if (chatWindow.classList.contains("active")) {
@@ -239,12 +348,12 @@ if (
     });
 
     function addChatMessage(message, type) {
+
         const messageElement = document.createElement("div");
 
         messageElement.className =
             type === "user" ? "user-message" : "bot-message";
 
-        // Use textContent to safely display messages.
         messageElement.textContent = message;
 
         chatMessages.appendChild(messageElement);
@@ -254,17 +363,23 @@ if (
     }
 
     async function sendChatMessage() {
+
         const message = chatInput.value.trim();
 
         if (!message) return;
 
         addChatMessage(message, "user");
+
         chatInput.value = "";
         chatSend.disabled = true;
 
-        const typing = addChatMessage("Finova is thinking...", "bot");
+        const typing = addChatMessage(
+            "Finova is thinking...",
+            "bot"
+        );
 
         try {
+
             const response = await fetch("/api/chat", {
                 method: "POST",
                 headers: {
@@ -272,7 +387,7 @@ if (
                 },
                 body: JSON.stringify({
                     message: message,
-                    language: document.getElementById("chat-language-select").value
+                    language: chatLanguage ? chatLanguage.value : "English"
                 })
             });
 
@@ -283,9 +398,12 @@ if (
                 : (data.error || "Sorry, something went wrong.");
 
         } catch (error) {
+
             typing.textContent =
                 "Unable to connect. Please check your server and try again.";
+
         } finally {
+
             chatSend.disabled = false;
             chatMessages.scrollTop = chatMessages.scrollHeight;
             chatInput.focus();
@@ -294,7 +412,8 @@ if (
 
     chatSend.addEventListener("click", sendChatMessage);
 
-    chatInput.addEventListener("keydown", (event) => {
+    chatInput.addEventListener("keydown", event => {
+
         if (event.key === "Enter") {
             sendChatMessage();
         }
