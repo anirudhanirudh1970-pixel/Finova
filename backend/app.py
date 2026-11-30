@@ -51,6 +51,9 @@ def status():
 @app.route("/api/banks")
 def banks():
     return jsonify(get_all_banks())
+@app.route("/api/deposits")
+def deposits():
+    return jsonify(get_all_deposits())
 
 @app.route("/api/db-check")
 def db_check():
