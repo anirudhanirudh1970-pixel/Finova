@@ -491,3 +491,147 @@ async function loadGoldRates() {
 }
 
 loadGoldRates();
+// =====================================
+// FINOVA GOLD PRICE HISTORY CHART
+// =====================================
+
+async function loadGoldHistory() {
+    const canvas = document.getElementById("goldHistoryChart");
+
+    if (!canvas) return;
+
+    try {
+        const response = await fetch("/api/gold-history");
+
+        if (!response.ok) {
+            throw new Error("Historical gold data unavailable");
+        }
+
+        const result = await response.json();
+
+        if (
+            !result.success ||
+            !result.dates?.length ||
+            !result["22k"]?.length ||
+            !result["24k"]?.length
+        ) {
+            throw new Error("Invalid historical gold data");
+        }
+
+        if (window.goldHistoryChart) {
+            window.goldHistoryChart.destroy();
+        }
+
+        const labels = result.dates.map(date => {
+            const parts = date.split("-");
+            return `${parts[2]}/${parts[1]}`;
+        });
+
+        window.goldHistoryChart = new Chart(canvas, {
+            type: "line",
+
+            data: {
+                labels: labels,
+
+                datasets: [
+                    {
+                        label: "22K Gold",
+                        data: result["22k"],
+                        borderColor: "#39e58c",
+                        backgroundColor: "rgba(57, 229, 140, 0.10)",
+                        borderWidth: 3,
+                        pointRadius: 3,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: "#39e58c",
+                        tension: 0.35,
+                        fill: true
+                    },
+                    {
+                        label: "24K Gold",
+                        data: result["24k"],
+                        borderColor: "#d6b36a",
+                        backgroundColor: "rgba(214, 179, 106, 0.08)",
+                        borderWidth: 3,
+                        pointRadius: 3,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: "#d6b36a",
+                        tension: 0.35,
+                        fill: false
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        backgroundColor: "#111713",
+                        titleColor: "#ffffff",
+                        bodyColor: "#eeeeee",
+                        borderColor: "#39e58c",
+                        borderWidth: 1,
+
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label +
+                                    ": ₹" +
+                                    Number(context.parsed.y).toLocaleString("en-IN") +
+                                    " / gram";
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        grid: {
+                            color: "rgba(255,255,255,0.06)"
+                        },
+                        ticks: {
+                            color: "#a5afa8"
+                        }
+                    },
+
+                    y: {
+                        grid: {
+                            color: "rgba(255,255,255,0.08)"
+                        },
+                        ticks: {
+                            color: "#a5afa8",
+
+                            callback: function(value) {
+                                return "₹" +
+                                    Number(value).toLocaleString("en-IN");
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    } catch (error) {
+        console.error("Gold history error:", error);
+
+        const chartCard = canvas.closest(".gold-chart-card");
+
+        if (chartCard) {
+            chartCard.innerHTML =
+                "<p style='color:#ffffff;text-align:center;padding:40px'>" +
+                "Historical gold prices are temporarily unavailable." +
+                "</p>";
+        }
+    }
+}
+
+loadGoldHistory();

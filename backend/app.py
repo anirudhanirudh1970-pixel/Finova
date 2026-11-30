@@ -318,6 +318,59 @@ def gold_rates():
             "success": False,
             "error": "Gold rate service returned invalid data."
         }), 502
+@app.route("/api/gold-history")
+def gold_history():
+    try:
+        def fetch_history(purity):
+            url = "https://api.dharun.dev/v1/bullion/history"
+
+            response = requests.get(
+                url,
+                params={
+                    "metal": "gold",
+                    "purity": purity,
+                    "days": 30
+                },
+                timeout=15
+            )
+
+            response.raise_for_status()
+            body = response.json()
+
+            rates = body.get("data", {}).get("rates", [])
+
+            # Use the PM session for one consistent daily price.
+            daily_rates = {}
+
+            for item in rates:
+                if item.get("session") == "PM":
+                    daily_rates[item["date"]] = item["perGram"]
+
+            return daily_rates
+
+        history_22 = fetch_history("916")
+        history_24 = fetch_history("999")
+
+        # Keep only dates available in both datasets.
+        dates = sorted(set(history_22) & set(history_24))
+
+        return jsonify({
+            "success": True,
+            "dates": dates,
+            "22k": [history_22[date] for date in dates],
+            "24k": [history_24[date] for date in dates],
+            "unit": "INR per gram",
+            "source": "IBJA",
+            "source_url": "https://ibjarates.com/"
+        })
+
+    except (requests.RequestException, ValueError, KeyError) as error:
+        app.logger.exception("Gold history unavailable")
+
+        return jsonify({
+            "success": False,
+            "error": "Historical gold prices are temporarily unavailable."
+        }), 503    
 
 
 # START FLASK SERVER

@@ -267,6 +267,26 @@
         </div>
 
     </div>
+    <!-- GOLD PRICE HISTORY CHART -->
+<div class="gold-chart-card">
+    <div class="gold-chart-heading">
+        <div>
+            <span class="gold-chart-label">✦ MARKET ANALYTICS</span>
+            <h3>Gold Price History</h3>
+            <p>Daily gold price movement in India</p>
+        </div>
+        <span class="gold-chart-period">LAST 30 DAYS</span>
+    </div>
+
+    <div class="gold-chart-wrap">
+        <canvas id="goldHistoryChart"></canvas>
+    </div>
+
+    <div class="gold-chart-legend">
+        <span><i class="legend-dot green"></i> 22K Gold</span>
+        <span><i class="legend-dot gold"></i> 24K Gold</span>
+    </div>
+</div>
 
     <div class="gold-update">
         <span>Last updated: </span>
@@ -384,6 +404,7 @@
 
 <!-- LOAD JAVASCRIPT -->
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>

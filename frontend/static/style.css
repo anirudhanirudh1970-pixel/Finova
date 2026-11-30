@@ -1120,3 +1120,110 @@ footer p, footer > span {
         width: 100%;
     }
 }
+/* =====================================
+   FINOVA GOLD HISTORY CHART
+===================================== */
+
+.gold-chart-card {
+    background: #050806;
+    border: 1px solid rgba(57, 229, 140, 0.22);
+    border-radius: 20px;
+    padding: 28px;
+    margin-top: 28px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.gold-chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.gold-chart-label {
+    color: #39e58c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.gold-chart-heading h3 {
+    color: #ffffff;
+    font-size: 24px;
+    margin: 10px 0 6px;
+}
+
+.gold-chart-heading p {
+    color: #929b95;
+    font-size: 14px;
+    margin: 0;
+}
+
+.gold-chart-period {
+    color: #39e58c;
+    border: 1px solid rgba(57, 229, 140, 0.3);
+    background: rgba(57, 229, 140, 0.08);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.gold-chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+.gold-chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 22px;
+    color: #d5ddd8;
+    font-size: 13px;
+}
+
+.gold-chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.green {
+    background: #39e58c;
+    box-shadow: 0 0 10px rgba(57, 229, 140, 0.7);
+}
+
+.legend-dot.gold {
+    background: #d6b36a;
+    box-shadow: 0 0 10px rgba(214, 179, 106, 0.6);
+}
+
+@media (max-width: 600px) {
+    .gold-chart-card {
+        padding: 18px 12px;
+    }
+
+    .gold-chart-heading h3 {
+        font-size: 19px;
+    }
+
+    .gold-chart-wrap {
+        height: 270px;
+    }
+
+    .gold-chart-period {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+}
