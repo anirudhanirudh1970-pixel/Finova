@@ -113,18 +113,22 @@ def get_all_deposits():
 
     cursor.execute("""
         SELECT
+            banks.id AS bank_id,
             banks.bank_name,
             banks.city,
             banks.dicgc_status,
+            deposits.id AS deposit_id,
             deposits.deposit_type,
             deposits.interest_rate,
             deposits.tenure_months,
             deposits.minimum_amount,
+            deposits.customer_category,
+            deposits.premature_withdrawal,
             deposits.source_url,
             deposits.verified_date
         FROM deposits
-        JOIN banks ON banks.id = deposits.bank_id
-        ORDER BY banks.bank_name, deposits.deposit_type
+        INNER JOIN banks ON banks.id = deposits.bank_id
+        ORDER BY banks.bank_name, deposits.interest_rate DESC
     """)
 
     deposits = [dict(row) for row in cursor.fetchall()]
