@@ -419,3 +419,75 @@ if (
         }
     });
 }
+
+// =====================================
+// FINOVA GOLD RATE TRACKER
+// =====================================
+
+async function loadGoldRates() {
+    const gold24 = document.getElementById("gold24");
+    const gold22 = document.getElementById("gold22");
+    const change24 = document.getElementById("change24");
+    const change22 = document.getElementById("change22");
+    const goldDate = document.getElementById("goldDate");
+
+    try {
+        const response = await fetch("/api/gold-rates");
+
+        if (!response.ok) {
+            throw new Error("Gold API unavailable");
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !result.data?.rates) {
+            throw new Error("Invalid gold data");
+        }
+
+        const rates = result.data.rates;
+
+        const rate24 = rates.find(item => item.karat === "24K");
+        const rate22 = rates.find(item => item.karat === "22K");
+
+        if (!rate24 || !rate22) {
+            throw new Error("Gold rates not found");
+        }
+
+        gold24.textContent =
+            "₹" + Number(rate24.perGram).toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        gold22.textContent =
+            "₹" + Number(rate22.perGram).toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        function formatChange(change) {
+            const value = Number(change);
+
+            if (value > 0) return "▲ ₹" + value.toLocaleString("en-IN") + " per gram";
+            if (value < 0) return "▼ ₹" + Math.abs(value).toLocaleString("en-IN") + " per gram";
+
+            return "No change";
+        }
+
+        change24.textContent = formatChange(rate24.change);
+        change22.textContent = formatChange(rate22.change);
+
+        goldDate.textContent = result.data.date;
+
+    } catch (error) {
+        console.error("Gold tracker error:", error);
+
+        gold24.textContent = "Unavailable";
+        gold22.textContent = "Unavailable";
+        change24.textContent = "Could not load rates";
+        change22.textContent = "Could not load rates";
+        goldDate.textContent = "Please try again later";
+    }
+}
+
+loadGoldRates();
