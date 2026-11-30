@@ -133,12 +133,17 @@ def recommend_deposit(deposit_type, amount, tenure_months):
         )
     }
 
+
 def calculate_fd_maturity(principal, annual_rate, tenure_months,
                            compounds_per_year=4):
     """
     Estimate cumulative FD maturity using compound interest.
     Assumes the rate remains constant.
     """
+
+    principal = float(principal)
+    annual_rate = float(annual_rate)
+    tenure_months = int(tenure_months)
 
     if principal <= 0 or annual_rate < 0 or tenure_months <= 0:
         raise ValueError("Enter valid FD details.")
@@ -157,7 +162,6 @@ def calculate_fd_maturity(principal, annual_rate, tenure_months,
         "interest_earned": round(interest, 2),
         "maturity_amount": round(maturity, 2)
     }
-
 
 def compare_fd_options(amount, tenure_months):
     """Compare all matching FD options from the database."""
